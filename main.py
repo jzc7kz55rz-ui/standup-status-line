@@ -4,6 +4,12 @@ ENTRY = "Shipped: the report. Doing: explaining why it has 47 tabs. Blocked: wai
 MAX_CHARS = 160  # the gate accepts 1..160 characters
 
 
+def entry_text():
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+    return text
+
+
 def main():
     out_dir = "/output"
     try:
@@ -12,7 +18,7 @@ def main():
     except OSError:
         path = "entry.txt"
     with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY.strip())
+        f.write(entry_text())
 
 
 if __name__ == "__main__":
